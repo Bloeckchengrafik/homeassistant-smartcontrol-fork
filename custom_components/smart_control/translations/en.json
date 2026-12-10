@@ -12,6 +12,7 @@
     },
     "error": {
       "invalid_auth": "The email address or password was rejected.",
+      "login_forbidden": "E.ON Smart Control refused the login request (HTTP 403). Check whether you can sign in to the E.ON website.",
       "cannot_connect": "Could not connect to E.ON Smart Control."
     },
     "abort": {

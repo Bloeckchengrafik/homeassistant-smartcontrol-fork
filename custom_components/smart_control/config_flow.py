@@ -49,8 +49,8 @@ class SmartControlConfigFlow(ConfigFlow, domain="smart_control"):
             try:
                 await client.validate_credentials()
             except ClientResponseError as err:
-                errors["base"] = (
-                    "invalid_auth" if err.status in (401, 403) else "cannot_connect"
+                errors["base"] = {401: "invalid_auth", 403: "login_forbidden"}.get(
+                    err.status, "cannot_connect"
                 )
             except (ClientError, TimeoutError, SmartControlError):
                 errors["base"] = "cannot_connect"
