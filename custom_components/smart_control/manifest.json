@@ -1,8 +1,11 @@
 {
   "domain": "smart_control",
   "name": "Smart Control",
-  "codeowners": ["@tobit6795"],
+  "codeowners": [
+    "@tobit6795"
+  ],
   "documentation": "https://github.com/Bloeckchengrafik/homeassistant-smartcontrol-fork",
   "iot_class": "cloud_polling",
-  "version": "1.1.0"
+  "version": "1.1.0",
+  "issue_tracker": "https://github.com/Bloeckchengrafik/homeassistant-smartcontrol-fork/issues"
 }
