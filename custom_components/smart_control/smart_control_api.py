@@ -30,6 +30,10 @@ class SmartControlClient:
         self._token_expires = 0.0
         self._login_lock = asyncio.Lock()
 
+    async def validate_credentials(self) -> None:
+        """Check whether E.ON issues an access token for this account."""
+        await self._get_token()
+
     async def _get_token(self) -> str:
         async with self._login_lock:
             if self._token is not None and time.monotonic() < self._token_expires:

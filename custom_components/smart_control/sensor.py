@@ -20,6 +20,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from . import SmartControlConfigEntry
 from .smart_control_api import SmartControlClient, SmartControlError
 
 _LOGGER = logging.getLogger(__name__)
@@ -51,13 +52,31 @@ async def async_setup_platform(
     )
 
 
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: SmartControlConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    """Set up sensors with stable registry IDs for the config entry."""
+    async_add_entities(
+        [
+            SmartControlEnergyConsumptionTotalSensor(entry.runtime_data, f"{entry.entry_id}_energy"),
+            SmartControlPowerConsumptionSensor(entry.runtime_data, f"{entry.entry_id}_power"),
+        ],
+        update_before_add=True,
+    )
+
+
 class SmartControlSensor(SensorEntity):
     """Poll a Smart Control measurement."""
 
     _attr_available = False
 
-    def __init__(self, fetch_measurement: Callable[[], Awaitable[float]]) -> None:
+    def __init__(
+        self, fetch_measurement: Callable[[], Awaitable[float]], unique_id: str | None
+    ) -> None:
         self._fetch_measurement = fetch_measurement
+        self._attr_unique_id = unique_id
 
     async def async_update(self) -> None:
         """Fetch a reading and mark the entity unavailable on failure."""
@@ -79,8 +98,10 @@ class SmartControlEnergyConsumptionTotalSensor(SmartControlSensor):
     _attr_device_class = SensorDeviceClass.ENERGY
     _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
-    def __init__(self, client: SmartControlClient) -> None:
-        super().__init__(client.get_energy)
+    def __init__(
+        self, client: SmartControlClient, unique_id: str | None = None
+    ) -> None:
+        super().__init__(client.get_energy, unique_id)
 
 
 class SmartControlPowerConsumptionSensor(SmartControlSensor):
@@ -91,5 +112,7 @@ class SmartControlPowerConsumptionSensor(SmartControlSensor):
     _attr_device_class = SensorDeviceClass.POWER
     _attr_state_class = SensorStateClass.MEASUREMENT
 
-    def __init__(self, client: SmartControlClient) -> None:
-        super().__init__(client.get_power)
+    def __init__(
+        self, client: SmartControlClient, unique_id: str | None = None
+    ) -> None:
+        super().__init__(client.get_power, unique_id)

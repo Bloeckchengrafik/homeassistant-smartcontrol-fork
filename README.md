@@ -12,9 +12,13 @@ This custom integration reads current power (W) and cumulative energy (kWh) from
 
 For a manual installation, copy `custom_components/smart_control` into the `custom_components` directory of your Home Assistant configuration.
 
-### Configuration
+### Set up in Home Assistant
 
-Add the following entry to your existing `sensor:` section in `configuration.yaml`, then restart Home Assistant. If you already have this entry, restart after downloading the integration.
+Restart Home Assistant after downloading the integration. Go to **Settings → Devices & services → Add integration**, search for **Smart Control**, and enter your E.ON account email address and password.
+
+### Existing YAML installations
+
+Existing YAML installations can keep using the configuration below. Configure each account once to avoid duplicate sensors.
 
 ```yaml
 sensor:

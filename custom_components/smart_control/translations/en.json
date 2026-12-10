@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to E.ON Smart Control",
+        "description": "Enter your E.ON Smart Control account credentials.",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The email address or password was rejected.",
+      "cannot_connect": "Could not connect to E.ON Smart Control."
+    },
+    "abort": {
+      "already_configured": "This Smart Control account is already configured."
+    }
+  }
+}
