@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from getpass import getpass
 import time
 
@@ -39,7 +39,7 @@ class SmartControlClient:
             if self._token is not None and time.monotonic() < self._token_expires:
                 return self._token
 
-            async with self._session.get(
+            async with self._session.post(
                 AUTH_URL,
                 headers={"Accept": "application/json"},
                 json={
@@ -88,8 +88,10 @@ class SmartControlClient:
     async def get_power(self) -> float:
         """Return the latest reading in watts."""
         now = datetime.now(UTC)
-        end = now.isoformat(timespec="milliseconds").replace("+00:00", "Z")
-        data = await self._get_data(f"power/{now.date()}T00:00:00.000Z/{end}")
+        start = (now - timedelta(minutes=5)).isoformat(timespec="milliseconds")
+        end = now.isoformat(timespec="milliseconds")
+        path = f"power/{start}/{end}/1".replace("+00:00", "Z")
+        data = await self._get_data(path)
         try:
             return float(data["results"][-1]["power"])
         except (IndexError, KeyError, TypeError, ValueError) as err:
